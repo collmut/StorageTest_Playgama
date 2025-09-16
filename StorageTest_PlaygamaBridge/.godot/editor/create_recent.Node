@@ -1,0 +1,9 @@
+VBoxContainer
+Label
+Button
+TextEdit
+ColorRect
+Control
+AnimationPlayer
+Node3D
+MeshInstance3D

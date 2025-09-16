@@ -1,0 +1,170 @@
+[gd_scene load_steps=12 format=3 uid="uid://cvyh46xe0vmb4"]
+
+[ext_resource type="FontFile" uid="uid://ct1vqglc8umh6" path="res://fonts/Cabin-Bold.ttf" id="1_3mqji"]
+[ext_resource type="Script" uid="uid://be17y03p0b2qd" path="res://MainNode.gd" id="1_rpqi1"]
+[ext_resource type="FontFile" uid="uid://od7s7xpkp23t" path="res://fonts/Cabin-Italic.ttf" id="2_x4av3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_x4av3"]
+font = ExtResource("1_3mqji")
+font_size = 30
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rpqi1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxrcv"]
+border_width_bottom = 10
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rf2cd"]
+
+[sub_resource type="Theme" id="Theme_a814b"]
+Button/fonts/font = ExtResource("2_x4av3")
+Button/styles/hover = SubResource("StyleBoxEmpty_rpqi1")
+Button/styles/normal = SubResource("StyleBoxFlat_uxrcv")
+Button/styles/pressed = SubResource("StyleBoxEmpty_rf2cd")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4av3"]
+bg_color = Color(0.2704098, 0.7094503, 0.19428203, 1)
+border_width_bottom = 10
+border_color = Color(0.22991085, 0.5978735, 0.1682708, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rpqi1"]
+bg_color = Color(0.6287949, 0.49264622, 0.9982217, 1)
+border_width_bottom = 10
+border_color = Color(0.57246083, 0.3858809, 0.9926868, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_rpqi1"]
+font = ExtResource("1_3mqji")
+font_size = 20
+
+[node name="MainScene" type="Node3D" node_paths=PackedStringArray("TextEditLocalStorage", "TextEditPlatformInternal")]
+script = ExtResource("1_rpqi1")
+TextEditLocalStorage = NodePath("gui/Label/LocalStorage_TextEdit")
+TextEditPlatformInternal = NodePath("gui/Label2/PlatformInternal_TextEdit")
+
+[node name="gui" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="gui"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3685632, 0.46882987, 0, 1)
+
+[node name="Label" type="Label" parent="gui"]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 283.0
+offset_bottom = 73.0
+text = "Local Storage"
+label_settings = SubResource("LabelSettings_x4av3")
+
+[node name="LocalStorage_TextEdit" type="TextEdit" parent="gui/Label"]
+layout_mode = 0
+offset_top = 48.0
+offset_right = 317.0
+offset_bottom = 348.0
+theme_override_fonts/font = ExtResource("2_x4av3")
+placeholder_text = "Enter Text To Save"
+
+[node name="SaveLocal" type="Button" parent="gui/Label"]
+layout_mode = 0
+offset_top = 368.0
+offset_right = 142.0
+offset_bottom = 431.0
+theme = SubResource("Theme_a814b")
+theme_override_styles/normal = SubResource("StyleBoxFlat_x4av3")
+text = "Save"
+
+[node name="GetLocal" type="Button" parent="gui/Label"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 368.0
+offset_right = 315.0
+offset_bottom = 431.0
+theme = SubResource("Theme_a814b")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rpqi1")
+text = "Get"
+
+[node name="Label2" type="Label" parent="gui"]
+layout_mode = 1
+offset_left = 472.0
+offset_top = 16.0
+offset_right = 813.0
+offset_bottom = 73.0
+text = "Platform Internal Storage"
+label_settings = SubResource("LabelSettings_x4av3")
+
+[node name="PlatformInternal_TextEdit" type="TextEdit" parent="gui/Label2"]
+layout_mode = 0
+offset_top = 48.0
+offset_right = 317.0
+offset_bottom = 348.0
+theme_override_fonts/font = ExtResource("2_x4av3")
+placeholder_text = "Enter Text To Save"
+
+[node name="SavePI" type="Button" parent="gui/Label2"]
+layout_mode = 0
+offset_top = 368.0
+offset_right = 151.0
+offset_bottom = 431.0
+theme = SubResource("Theme_a814b")
+theme_override_styles/normal = SubResource("StyleBoxFlat_x4av3")
+text = "Save"
+
+[node name="GetPI" type="Button" parent="gui/Label2"]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 368.0
+offset_right = 318.0
+offset_bottom = 431.0
+theme = SubResource("Theme_a814b")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rpqi1")
+text = "Get"
+
+[node name="Tips" type="VBoxContainer" parent="gui"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -438.0
+offset_top = -104.0
+offset_right = 438.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label2" type="Label" parent="gui/Tips"]
+layout_mode = 2
+text = "*Refresh the browser page to test retaining of the saved data"
+label_settings = SubResource("LabelSettings_rpqi1")
+
+[node name="Label" type="Label" parent="gui/Tips"]
+layout_mode = 2
+text = "*To quit on windows / linux / macOS build, use (Alt + f4)"
+label_settings = SubResource("LabelSettings_rpqi1")
+
+[connection signal="button_up" from="gui/Label/SaveLocal" to="." method="_on_save_local_button_up"]
+[connection signal="button_up" from="gui/Label/GetLocal" to="." method="_on_get_local_button_up"]
+[connection signal="button_up" from="gui/Label2/SavePI" to="." method="_on_save_pi_button_up"]
+[connection signal="button_up" from="gui/Label2/GetPI" to="." method="_on_get_pi_button_up"]
